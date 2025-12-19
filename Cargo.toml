@@ -1,0 +1,37 @@
+[package]
+name = "my-cli"
+version = "0.1.0"
+edition = "2021"
+authors = ["maithaen <maithaen@users.noreply.github.com>"]
+description = "A modern Rust CLI application template"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/maithaen/template-rust-cli"
+keywords = ["cli", "template", "rust"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+clap = { version = "4.4", features = ["derive"] }
+log = "0.4"
+env_logger = "0.11"
+
+# Terminal UI (Similar to Rich/BubbleTea)
+indicatif = "0.17" # Progress bars & spinners
+console = "0.15"   # Styled text & colors
+dialoguer = "0.11" # Interactive prompts
+ratatui = "0.29"   # Full TUI framework
+crossterm = "0.28" # Cross-platform terminal control
+
+[dev-dependencies]
+assert_cmd = "2.0"
+predicates = "3.0"
+
+[[bin]]
+name = "my-cli"
+path = "src/main.rs"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
